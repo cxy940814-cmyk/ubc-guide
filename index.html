@@ -1,0 +1,509 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6faf9"><title>专业探索指南 · UBC 2027</title>
+<style>:root{--ink:#123749;--teal:#006c69;--line:#d7e5e5;--wash:#e7f6f2;--dim:#516878;font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:#f5f9fa;overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+.wrap{width:min(960px,92%);margin:auto}
+main.wrap{padding:26px 0 calc(56px + env(safe-area-inset-bottom))}
+.top{background:white;border-bottom:1px solid var(--line)}
+.top .wrap,.row,nav,.actions,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .wrap,.row{justify-content:space-between}
+.top .wrap{min-height:74px;padding:10px 0}
+.brand{font-size:18px;font-weight:800;letter-spacing:.02em}
+.brand:before{display:inline-block;content:"";margin-right:8px;width:13px;height:13px;border:4px solid var(--teal);border-top-color:#ef9431;border-radius:50%;transform:rotate(28deg);vertical-align:-3px}
+nav{gap:2px;padding:3px;background:#eff5f5;border-radius:14px}
+button,input,select,textarea{font:inherit;line-height:1.5;color:inherit;border:1px solid var(--line);border-radius:12px;min-width:0;max-width:100%;padding:11px 14px;min-height:46px;background:white}
+button{font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #c97213;outline-offset:3px}
+nav button,.ghost{border-color:transparent;background:none;font-size:14px;padding:9px 14px;color:var(--dim)}
+nav button{min-height:40px}
+nav .active{background:white;color:var(--teal);box-shadow:0 2px 6px #21455814}
+a,.ghost,.secondary,.eyebrow,.pill,.num{color:var(--teal)}
+.eyebrow,.num{font-size:13px;letter-spacing:.07em;font-weight:750}
+.pill{background:var(--wash);font-size:13px;padding:4px 10px;display:inline-block;border-radius:18px}
+.danger{color:#a73427}
+.muted,small,.lead{color:var(--dim)}
+.small,small{font-size:14px}
+h1,h2,h3{line-height:1.35;text-wrap:pretty}
+h1{font-size:clamp(27px,4vw,40px);margin:10px 0}
+h2{font-size:23px;margin:16px 0 10px}
+h3{font-size:18px;margin:14px 0 6px}
+p{margin:7px 0}
+.lead{max-width:40em;font-size:17px}
+.hero,.panel,.card,dialog{border-radius:22px;border:1px solid var(--line);background:white;color:inherit;padding:24px}
+.hero{overflow:hidden;padding:0;background:#d4efef}
+.intro{background:linear-gradient(#f8ffff,#d4efef);padding:36px 5% 8px}
+.hero>svg{display:block;width:100%;height:auto}
+.actions{margin-top:22px}
+.primary,.secondary{padding:12px 20px}
+.primary{background:var(--teal);color:white;border-color:transparent}
+.secondary{border-color:#a8cdca}
+.grid,.list,.options{display:grid;gap:14px;margin-top:18px}
+.grid,.list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card>:first-child{margin-top:0}
+.notice{background:#fff6e5;color:#724407;padding:15px 18px;border-radius:14px;font-size:14px;margin:16px 0}
+.panel{max-width:730px;margin:0 auto;padding:32px}
+.progress{background:#e1eded;border-radius:9px;overflow:hidden;margin:14px 0 25px}
+.progress i{background:#13847e;display:block;height:7px}
+.panel .actions{justify-content:space-between}
+.options,.list{gap:10px}
+.option,.item{display:flex;align-items:center;text-align:left;gap:14px;min-height:60px;font-weight:450}
+.option b,.num{display:grid;place-items:center;min-width:32px;height:32px;border-radius:9px;background:#eff5f5;font-size:14px}
+.option[aria-pressed=true]{background:var(--wash);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);font-weight:600}
+.option[aria-pressed=true] b{background:var(--teal);color:white}
+textarea{width:100%;min-height:140px;resize:vertical;margin-top:10px}
+.filters{margin:20px 0}
+.filters input{flex:2 1 260px}
+.filters select{flex:1 1 115px}
+.item>div{flex:1;min-width:0}
+.item small{display:block;font-size:13px}
+dialog{width:min(570px,94vw);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#08273899}
+body:has(dialog[open]){overflow:hidden}
+#toast:not(:empty){position:fixed;z-index:100;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 18px;background:var(--ink);color:white;border-radius:14px;box-shadow:0 5px 18px #12374930;pointer-events:none}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--teal);background:#edf8f6}.primary:hover:not(:disabled){background:#004c4c}}
+@media(max-width:720px){
+.grid,.list{grid-template-columns:minmax(0,1fr)}
+main.wrap{padding-top:16px}
+.brand{font-size:16px}
+nav button{padding:8px 10px}
+.top .wrap{gap:6px;min-height:62px}
+.hero,.card,.panel,dialog{border-radius:17px}
+.card,.panel,dialog{padding:18px 16px}
+.intro{padding:24px 19px 14px}
+.lead{font-size:15px}
+.actions{gap:8px;margin-top:17px}
+.primary,.secondary{padding:11px 14px}
+.hero .actions button{flex:auto}
+h2{font-size:21px}
+.option,.item{gap:10px;padding:12px}
+.filters input{flex-basis:100%}
+.options{grid-template-columns:minmax(0,1fr)}
+}
+button.brand{padding:0;border:0;background:none;font-weight:800}
+main:focus{outline:none}
+.meta{color:#345a68;margin-top:16px}
+.experience{padding:16px;background:var(--wash);border-radius:14px;margin-top:20px}
+.experience b{color:var(--teal)}
+.experience p{margin-bottom:0}
+.icon{font-size:21px;color:var(--teal)}
+#stars{font-size:14px;padding:9px 11px}
+#stars[aria-pressed=true]{background:var(--wash);border-color:var(--teal)}
+.backtop{position:sticky;bottom:16px;float:right;box-shadow:0 3px 12px #12374917;font-size:14px;margin:12px 0 16px}
+.card .list{grid-template-columns:1fr}
+dialog:not([open]){display:none}
+dialog[open]{position:fixed;inset:0;z-index:10;margin:auto}
+@media(max-width:430px){
+.filters input{flex-basis:100%}
+.filters select{flex:1 1 25%;padding:10px 4px;font-size:14px}
+.brand:before{width:10px;height:10px;margin-right:5px}
+nav button{padding:7px 8px}
+}
+@media(max-width:345px){.brand:before{display:none}nav button{padding:7px 5px}.top .wrap{width:96%}.intro{padding:20px 12px 10px}}
+dialog[open]{padding-top:0;padding-bottom:0}
+dialog .bar{padding:8px 0;border-bottom:1px solid var(--line)}
+dialog .actions{position:sticky;bottom:0;padding:12px 0;background:white;border-top:1px solid var(--line)}
+
+[hidden]{display:none!important}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button{touch-action:manipulation}
+button:disabled{opacity:.46;cursor:not-allowed}
+a{color:#00645a;text-underline-offset:3px}
+#toast:empty{display:none}
+#toast{pointer-events:none}
+#sharetext{height:190px;font-size:16px;line-height:1.6}
+details{margin:16px 0;padding:15px 0;border-top:1px solid #d7e4e5}
+summary{font-weight:650;cursor:pointer;line-height:1.65}
+.line{margin-top:20px}
+.ans{display:block;width:100%;text-align:left;padding:14px 0;background:none;border:none;border-bottom:1px solid #dce8e5;color:inherit;line-height:1.65;overflow-wrap:anywhere}
+.ans span{display:block;color:#146c65}
+#browse{min-height:44vh}
+small{white-space:normal}
+.card .list{margin-top:14px}
+.card .item{padding:12px 6px}
+.foot{margin:28px 0 12px;text-align:center;font-size:12px;color:#536b74}
+dialog{overscroll-behavior:contain}
+dialog .bar{position:sticky;top:0;background:#fff;z-index:3}
+body:has(dialog[open]){overflow:hidden}
+.output{white-space:pre-wrap}
+nav{display:flex}
+@media(max-width:420px){.card .item .num{display:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><button class="brand" onclick="home()" aria-label="回到首页">UBC · 探专业</button><nav aria-label="主导航"><button id="aQuiz" onclick="resume()">问卷评估</button><button id="aList" onclick="catalog()">专业清单</button></nav></div></header>
+<main class="wrap" id="main" tabindex="-1"><p>正在打开专业探索指南… 若停留在此，请下载文件并用支持 JavaScript 的浏览器打开。聊天软件内置预览有时只显示静态内容。</p></main>
+<template id="art"><svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 306" role="img" aria-label="纸飞机掠过海湾、雪山和校园钟楼">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d4efef"/><stop offset="1" stop-color="#fff7d6"/></linearGradient>
+<path id="fir" d="M0 0h-26l14-32h-9l13-31h-7L0-106l15 43H8l13 31h-9L26 0Z"/>
+<pattern id="glass" width="22" height="29" patternUnits="userSpaceOnUse"><path fill="#386275" d="M3 2h14v22H3z"/><path d="M10 2v22M3 11h14" stroke="#badacf" stroke-width="2"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v306H0z"/>
+<circle cx="541" cy="135" r="83" fill="#ffc464"/>
+<path fill="#fff" opacity=".85" d="M370 84q12-12 25-10a24 24 0 0145-5q23-4 30 11l32 4zM790 98q12-7 26-8 14-25 38-10 26-49 61 0 18-1 28 12l28 6z"/>
+<path fill="#96c8c8" d="M0 207 95 138l52 14 73-50 29 22 28-5 54 31 55-15 58 13 44-23 86 13 54-23 42 23 106-30 73 44 87-41 64 10v100H0z"/>
+<path fill="#4e97a0" d="M0 154 75 124l86 49 55-19 88 14 77-67 48 39 27-9 81 48 76-31 39-26 77 38L855 99l84 40 61-31v118H0z"/>
+<path fill="#f4fcf6" d="m342 135 39-34 48 39-33-14-9 5-8-14-10 12-6-3zM819 117l36-18 44 21-38-9-5 7-11-8z"/>
+<path fill="#26707d" d="M0 151q70 4 120 31l68-12 65 20 37-9 85 6 48-19 44 11 69 8 42-6 107-33 315 26v53H0z"/>
+<path fill="#6cbfbc" d="M0 203h1000v103H0z"/>
+<path d="M102 218h136m26 8h84m45-12h200M164 248h71m173-16h137m-233 33h122m-198 17h106" stroke="#dbf3df" stroke-width="3" stroke-linecap="round"/>
+<path fill="#fffceb" d="m286 249 26-42v42zm31-32 13 32h-13zm134 7 12-24v24z"/>
+<path fill="#1b5667" d="M282 253h54l-10 7h-38zm162-26h30l-6 4h-19z"/>
+<path fill="#327476" d="M364 306q139-72 263-69l373-35v104z"/>
+<g fill="#39877e"><use xlink:href="#fir" transform="translate(576 251) scale(.77)"/><use xlink:href="#fir" transform="translate(612 249) scale(1.1)"/><use xlink:href="#fir" x="970" y="207"/></g>
+<path fill="#f3cc93" d="M622 176h290v96H622z"/>
+<path fill="#214659" d="M599 187l44-45h265l36 45z"/>
+<path fill="url(#glass)" d="M637 198h280v58H637z"/>
+<path fill="#fff2cc" d="M772 261v-84l45-60 45 60v84z"/>
+<path d="m761 182 56-70 55 70" fill="none" stroke="#16394a" stroke-width="10"/>
+<path d="M795 256v-55a22 22 0 0144 0v55z" fill="url(#glass)"/>
+<path fill="#f4e0b3" d="M665 253V62h65v191z"/>
+<path fill="#d49c6d" d="M710 62h20v191h-20z"/>
+<path fill="#153f51" d="M661 57h73v9h-73zm0 45h73v8h-73zM672 69h8v29h-8zm14 0h8v29h-8zm14 0h6v29h-6zm15 0h9v29h-9z"/>
+<circle fill="#fff" stroke="#215064" stroke-width="3" cx="688" cy="134" r="15"/>
+<path d="M688 123v11l8 4m-117-38q9-4 15 4 2-8 11-11m-71 26q6-3 11 3 3-6 9-7" fill="none" stroke="#224952" stroke-linecap="round" stroke-width="3"/>
+<path d="M681 161v79m14-79v79m25-79v79" stroke="#a77358" stroke-width="5"/>
+<path d="M0 274q119-26 236 32H0zm401 32q130-45 281-47 145-3 318-48v95z" fill="#19515b"/>
+<g fill="#123d4c"><use xlink:href="#fir" transform="translate(24 300) scale(1.67)"/><use xlink:href="#fir" x="86" y="302"/><use xlink:href="#fir" x="161" y="329"/><use xlink:href="#fir" x="565" y="311"/><use xlink:href="#fir" x="616" y="344"/><use xlink:href="#fir" transform="translate(931 292) scale(1.69)"/><use xlink:href="#fir" transform="translate(997 301) scale(2.2)"/><use xlink:href="#fir" x="873" y="314"/></g>
+<path d="M-5 90C111-1 253 35 199 84S134 13 283 52" fill="none" stroke="#276b75" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"/>
+<path fill="#ff9d41" d="m276 36 109-13-72 61-4-26z"/>
+<path fill="#ae4b27" d="m309 58 76-35-62 43-10 18z"/>
+<path fill="#ffbd61" d="m319 62 66-39-34 64z"/>
+</svg>
+</template>
+<dialog id="pop" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div>
+<script>
+const programs=[["会计学", "Accounting", "学习财务报表、成本核算和内部控制。练习从利润表与现金流量表解释企业盈利却缺钱的原因。", "财务分析、审计、税务咨询。", "两校区", "细分方向", "模拟办义卖，记下赊销和现金收款，比较利润与现金余额。"], ["金融学", "Finance", "学习公司估值、投资组合和资本成本。用现金流预测比较不同融资方案，分析利率变化带来的风险。", "投行分析、信贷评估、资产管理。", "两校区", "细分方向", "比较两家虚拟小店的盈利和负债，写下投资前还想知道什么。"], ["市场营销", "Marketing", "从消费者行为和市场细分入手，设计问卷或对照实验，判断广告能否带来真实的新增订单。", "品牌策划、用户增长、市场调研。", "两校区", "细分方向", "为同一把伞分别给学生和游客写广告，设计检验效果的方法。"], ["商业技术管理", "Business Technology Management", "学习数据库、业务流程和信息系统。把仓库与财务部门的需求写成系统规格，参与上线测试。", "业务分析、企业系统实施、技术咨询。", "温哥华", "细分方向", "画出食堂点餐流程，标出哪些重复登记可以合并。"], ["商业与计算机科学", "Business and Computer Science (BUCS)", "同时学习编程、算法与商科核心课程。适合愿意亲自写代码、也想了解客户和商业模式的学生。温哥华商学学士内的联合主修，须另查选拔方式。", "金融科技开发、产品分析、商业智能。", "温哥华", "学位或主修", "给班级义卖设计自动计算利润的表格，再写出打折规则。"], ["创业学", "Entrepreneurship", "学习识别客户需求、验证产品和估算成本。可从访谈潜在客户开始，测试他们是否愿意付费。", "业务拓展、新产品运营、自主创业。", "温哥华", "细分方向", "设想做校园文具租借服务，写三道访谈题验证真实需求。"], ["综合商业管理", "General Business Management", "综合学习财务、市场、运营和战略。适合希望了解企业整体运作、愿意参加跨部门项目的学生。", "管理培训生、企业运营、战略分析。", "两校区", "细分方向", "预算只有两百元，给班级活动分配经费并解释取舍。"], ["全球供应链与物流管理", "Global Supply Chain and Logistics Management", "比较供应商、国际运输和仓储方案。练习在交付时间、汇率波动与采购成本之间做取舍。", "国际采购、跨境物流、供应链规划。", "温哥华", "细分方向", "比较本地采购和外地批发的运费、交期与缺货风险。"], ["运营与物流管理", "Operations and Logistics", "学习需求预测、库存控制和排队模型。可以用订单数据估算补货量，减少缺货与积压。", "生产排程、库存管理、流程优化。", "温哥华", "细分方向", "假设奶茶店每分钟来三人、只能服务两人，画出排队变化。"], ["组织行为与人力资源管理", "Organizational Behaviour and Human Resources", "研究员工激励、团队协作、招聘与薪酬。练习设计面试评分标准，分析员工流失的原因。", "人才招聘、薪酬分析、员工培训。", "两校区", "细分方向", "为班级活动负责人设计三项评分标准，并试着给出例子。"], ["房地产", "Real Estate", "学习地产估值、融资和土地利用。用租金、空置率与维护成本估算物业的投资回报。", "地产投资分析、项目开发、商业租赁。", "温哥华", "细分方向", "比较两个铺位的租金和客流，算出每天至少要卖多少杯饮料。"], ["经济学", "Economics", "学习微观经济、宏观经济与计量方法。通过真实数据判断价格、税收或政策变化如何影响消费。", "经济数据分析、行业研究、政策评估。", "两校区", "学位或主修", "假设轮渡票涨价，分别预测游客和居民如何改变出行。"], ["国际经济学", "International Economics", "重点研究国际贸易、汇率和跨国资本流动。可分析关税变化对某一行业出口与就业的影响。", "贸易分析、跨国咨询、国际金融研究。", "温哥华", "学位或主修", "假设汇率变动，计算同一笔美元订单换成人民币能差多少钱。"], ["食品与资源经济学", "Food and Resource Economics", "把经济学用于农产品、食品供应链和自然资源。研究天气、运输与政策如何影响商品价格。", "农产品贸易、商品定价、供应链分析。", "温哥华", "学位或主修", "画一条荔枝从果园到超市的路线，找出最易损耗的环节。"], ["计算机科学", "Computer Science", "学习算法、数据结构、操作系统和软件工程。可从开发一个带数据库的应用入手，练习测试与协作。温哥华理学学士入学后还要申请专业，录取理学院不保证能进入计算机科学。", "软件开发、云计算、人工智能应用。", "两校区", "学位或主修", "写一段让同学在乱序书堆里找到指定书的步骤，尝试减少查找次数。"], ["计算机工程", "Computer Engineering", "连接数字电路和软件，学习处理器、嵌入式编程与硬件接口。可用传感器做一套实时监测装置。", "芯片验证、嵌入式开发、智能硬件。", "两校区", "学位或主修", "画出自动感应灯的输入、判断和输出，写出一次误触发情景。"], ["数据科学", "Data Science", "学习数据清洗、编程、统计建模和可视化。用历史数据预测需求，并检验模型在新数据上的误差。", "数据分析、机器学习、商业智能。", "两校区", "学位或主修", "编十天的气温和饮料销量，画散点图并找一个异常值。"], ["统计学", "Statistics", "研究抽样、概率推断、回归与实验设计。擅长回答样本是否具有代表性、结果是否可信等问题。", "风险建模、临床统计、市场研究。", "两校区", "学位或主修", "比较在球场和在全班抽样调查运动时间会得到什么偏差。"], ["数学", "Mathematics", "训练抽象推理、证明和数学建模。希望进入金融或技术岗位，可搭配概率、数值计算与编程课程。", "精算分析、量化研究、运筹优化。", "两校区", "学位或主修", "用两种方法算出从一加到一百的总和，并说明理由。"], ["认知系统", "Cognitive Systems", "结合计算机、心理学、哲学和语言学研究认知。可通过用户实验观察人如何理解智能产品的反馈。", "用户体验研究、人机交互、语言技术。", "温哥华", "学位或主修", "画两个找书界面，请家人试用，记录他们最先看哪里。"], ["机械工程", "Mechanical Engineering", "学习力学、热力学和机械设计。用三维建模、仿真与样机测试检验部件的强度和效率。", "机械设计、机器人、工业自动化。", "两校区", "学位或主修", "用同一张纸折两种纸桥，比较能承受多少枚硬币。"], ["电气工程", "Electrical Engineering", "学习电路、信号处理、电磁学与控制系统。可参与电机驱动、通信设备或电网运行项目。", "电力系统、芯片设计、自动控制。", "两校区", "学位或主修", "画出红绿灯切换顺序，加入行人按钮后重新设计逻辑。"], ["土木工程", "Civil Engineering", "研究结构、岩土、水务和交通。通过图纸、现场调查与计算，评估桥梁或排水系统的设计。", "道路桥梁设计、施工管理、工程咨询。", "两校区", "学位或主修", "画出雨后校园积水点，提出两个排水方案并比较施工难度。"], ["化学工程", "Chemical Engineering", "把化学反应放大到工业规模，学习传热、分离和反应器设计，兼顾产量、能耗与安全。", "化工工艺、电池制造、制药生产。", "温哥华", "学位或主修", "画出海水变淡水的流程，找出需要能源的步骤。"], ["化学与生物工程", "Chemical and Biological Engineering", "在化工基础上学习生物过程。以发酵为例，研究如何稳定培养、分离产物并控制批次差异。", "生物制造、发酵工艺、食品加工。", "温哥华", "学位或主修", "画出面包发酵生产线，列出影响每批面包一致性的变量。"], ["生物医学工程", "Biomedical Engineering", "把工程设计用于人体与医疗场景。学习生理、传感和仪器设计，验证设备的精度与可靠性。", "医疗器械研发、影像设备、康复技术。", "温哥华", "学位或主修", "给行动不便者画一个单手开瓶工具，想出三种测试方式。"], ["工程物理", "Engineering Physics", "在较强的数学物理基础上结合电子、机械与编程。适合喜欢从原理推导到样机调试的学生。", "精密仪器、光电研发、机器人控制。", "温哥华", "学位或主修", "用手机计时纸片与纸团落地过程，解释差异及测量误差。"], ["材料工程", "Materials Engineering", "研究材料结构、加工方式与性能之间的关系。通过显微观察和力学测试分析部件失效原因。", "电池材料、半导体工艺、材料测试。", "温哥华", "学位或主修", "比较金属、玻璃、塑料作为水杯材料的优缺点并选一种。"], ["制造工程", "Manufacturing Engineering", "学习加工工艺、机器人、生产系统与质量控制。可通过测量各工位节拍寻找产线瓶颈。奥肯那根该方向目前暂停招新，申请时请查温哥华项目。", "产线设计、工艺改进、质量控制。", "温哥华", "学位或主修", "把折纸拆成四道工序，分别计时并找出最慢一步。"], ["环境工程", "Environmental Engineering", "学习水、空气和固体废物处理。根据污染物浓度和处理规模，比较不同治理工艺的效果。", "水处理、污染治理、环保设施设计。", "温哥华", "学位或主修", "为校园雨水回用画处理流程，标明哪些用途仍需水质检测。"], ["地质工程", "Geological Engineering", "结合地质调查与工程力学。利用钻孔、岩层与地下水资料评估隧道施工或边坡稳定风险。", "岩土勘察、隧道工程、地灾评估。", "温哥华", "学位或主修", "画山坡剖面，标出大雨后最值得勘查的位置和理由。"], ["采矿工程", "Mining Engineering", "学习矿体评价、采矿方法、通风与生产计划。适合能接受矿区现场工作和轮班安排的学生。", "矿山设计、生产规划、矿业咨询。", "温哥华", "学位或主修", "在方格纸上规划矿区运输路线，兼顾距离、坡度和居民区。"], ["综合工程", "Integrated Engineering", "围绕多学科设计项目整合机械、电子与软件。求职时应说明自己具体负责的技术模块与测试结果。", "跨学科产品开发、系统集成、项目协调。", "温哥华", "学位或主修", "给自动浇花器画结构图，标出机械、电路与控制程序的分工。"], ["护理学", "Nursing", "学习健康评估、给药护理与临床沟通，在实习中接触不同病人。注册护士须满足当地注册要求。奥肯那根有高中入学路径。温哥华要求至少 48 个合资格的非护理大学可转学分，通常不接受普通国际学生申请。", "医院护理、社区护理、老年照护。", "两校区", "合并介绍", "模拟交班，把一段虚构的日常照护记录改成清楚的时间线。"], ["药物科学", "Pharmaceutical Sciences", "了解药物从发现、制剂到质量评价的流程。适合想在药企做研发支持或注册事务的学生。这个学位本身不能取得药剂师资格，执业路径见 119。", "药品质量管理、临床试验、药品注册。", "温哥华", "学位或主修", "比较两款虚构药品包装的信息层级，设计一张批次追溯表。"], ["药理学", "Pharmacology", "研究药物如何作用于人体，以及剂量、疗效和毒性之间的关系。独立研究岗位常需要研究生训练。", "药效研究、安全性评价、药物研发。", "温哥华", "学位或主修", "画一条假想药物浓度随时间下降的曲线，提出两个研究问题。"], ["生物学", "Biology", "覆盖遗传、细胞、生理和生态。可通过实验室轮转或野外课程，判断自己更喜欢微观还是宏观研究。", "实验室技术、生物科技、生态调查。", "两校区", "学位或主修", "选家中一种植物，观察叶片差异并提出一个可检验的猜想。"], ["生物化学", "Biochemistry", "研究蛋白质、酶和代谢反应。常用实验技术包括样品分离、定量分析和反应活性测定。奥肯那根的对应主修为生物化学与分子生物学。", "分子检测、蛋白质分析、制药研发。", "两校区", "学位或主修", "画出蛋白质分解为氨基酸的过程，解释酶可能起什么作用。"], ["生物技术", "Biotechnology", "学习将细胞与分子技术转化为生产流程。重点积累实验操作、批次记录和标准化生产经验。UBC 与 BCIT 合作培养，须另查申请年份和先修课。", "细胞培养、生物制品生产、基因技术。", "温哥华", "另需申请", "为虚构的细胞样本设计编号、日期和状态记录表。"], ["微生物学与免疫学", "Microbiology and Immunology", "研究微生物与宿主防御机制。实验岗位重视规范操作、样本追踪和对检测结果的解释。", "微生物检测、食品安全、免疫研究。", "温哥华", "学位或主修", "画出人体应对同一种病原体的两次免疫反应，圈出疑问。"], ["神经科学", "Neuroscience", "研究神经细胞、脑回路与行为。可通过行为实验、信号分析或编程参与脑科学研究。", "脑科学研究、临床研究协调、神经技术。", "温哥华", "学位或主修", "用尺子下落测试反应速度，做五次并猜测差异原因。"], ["细胞与生理科学", "Cellular and Physiological Sciences", "从细胞信号、组织和器官研究人体功能。适合对疾病机制、显微观察与生理实验有兴趣的学生。", "细胞实验、生理研究、临床研究支持。", "温哥华", "学位或主修", "画出跑步时肌肉如何获得氧气，标出涉及的器官。"], ["生物物理学", "Biophysics", "用物理模型与定量方法研究生命过程。可分析显微图像、分子运动或生物组织的力学性质。", "医学成像、生物仪器、计算生物学。", "温哥华", "学位或主修", "画两个大小不同的立方体，比较表面积与体积之比对物质交换的影响。"], ["医学实验室科学", "Medical Laboratory Science", "学习临床化学、病理与检测原理。申请医院检验技师岗位前，应单独核对认证及临床训练要求。需先修大学课程，不能仅凭高中学历直接入读。", "病理研究、检测技术开发、实验室管理。", "温哥华", "另需申请", "为三份虚构样本编写收样记录，检查怎样防止标签混淆。"], ["口腔卫生学", "Dental Hygiene", "学习口腔评估、牙周护理和预防教育。执业需注册，培养目标与牙医专业不同，另见第 118 项。", "口腔预防保健、牙周护理、社区健康。", "温哥华", "学位或主修", "设计一张儿童口腔保健宣传卡，请家人指出看不懂的部分。"], ["助产学", "Midwifery", "学习孕期评估、分娩照护和产后支持。需参加临床训练，适合能适应不规律工作时间的学生。申请前须修读指定大学课程，并提交补充申请。", "产前照护、接生、产后随访。", "温哥华", "另需申请", "为虚构准父母设计一份待产沟通清单，涵盖需求、顾虑和陪伴。"], ["运动机能学", "Kinesiology", "研究人体运动、肌肉骨骼和运动控制。可以用动作分析改善训练计划，物理治疗师另需专业训练。", "体能训练、运动评估、人体工学。", "温哥华", "学位或主修", "观察从椅子起身的动作，画出膝、髋、踝的变化。"], ["健康与运动科学", "Health and Exercise Sciences", "结合运动生理、健康促进和行为改变，设计并评估面向老年人或慢性病人群的运动项目。", "运动干预、健康促进、康复辅助。", "奥肯那根", "学位或主修", "设计校园健步活动，考虑下雨时的替代方案与参与率记录。"], ["心理学", "Psychology", "学习实验设计、统计与认知行为理论。可做用户访谈和研究支持，临床心理执业需要额外专业训练。", "用户研究、人力资源、行为研究助理。", "两校区", "学位或主修", "用同样长度的两组词测试记忆，找出可能影响公平性的因素。"], ["营养科学与膳食学", "Nutrition / Dietetics", "营养科学偏向代谢与研究，Dietetics 包含专业实践。以注册营养师为目标时要核对培养路径。", "食品开发、营养教育、临床营养服务。", "温哥华", "合并介绍", "把两份不同规格零食的营养标签换算到每百克再比较。"], ["物理学", "Physics", "学习力学、电磁学与量子理论，利用测量和计算解释现象。可搭配编程或电子实验课程。", "光学测试、半导体技术、科学计算。", "温哥华", "学位或主修", "观察镜中反射，画出光线路径并预测改变角度后的变化。"], ["化学", "Chemistry", "研究分子结构、合成与仪器分析。可通过光谱、色谱等方法判断产品纯度及杂质来源。", "分析检测、材料研发、制药质控。", "两校区", "学位或主修", "比较食盐与砂糖溶于水的现象，写下还需控制哪些条件。"], ["天文学", "Astronomy", "学习恒星和星系演化，用程序处理观测数据。以独立天文研究为目标通常要继续读博。", "天文研究、卫星数据处理、科学传播。", "温哥华", "学位或主修", "画出月相变化示意图，尝试说明月球亮面与太阳的关系。"], ["法庭科学", "Forensic Science", "UBC 与 BCIT 合作的联合荣誉方向。学习物证分析与证据记录，申请时须留意背景审查。", "物证检验、化学检测、法证实验技术。", "温哥华", "另需申请", "把一张虚构现场照片中的线索分为可观察事实和推断两类。"], ["综合科学", "Integrated Sciences", "围绕一个问题设计跨学科课程组合，例如结合生物和计算研究疾病，需提前规划先修关系。", "跨学科研究、医疗科技、科研协调。", "温哥华", "学位或主修", "为城市降温问题各提一个生物学、物理学和统计学问题。"], ["联合科学专业", "Combined Major in Science", "在多个理学领域建立基础。可用一个应用项目串联所学，并明确自己掌握的实验或数据技能。", "实验室技术、科学教育、数据分析。", "温哥华", "学位或主修", "尝试分别用化学、生物和数学解释鱼缸水质变化。"], ["动物学", "Zoology", "学习动物行为、结构和生态。奥肯那根设动物学主修，温哥华可从生物学进入相关研究。", "动物行为研究、野生动物监测、保育。", "奥肯那根", "学位或主修", "观察动物视频，用固定时间间隔记录三类行为出现次数。"], ["植物学", "Botany", "研究植物生理、生长与环境适应。温哥华通常通过生物学学习植物学，适合温室或野外研究。", "植物育种、园艺技术、植物保护。", "温哥华", "细分方向", "画下两种叶片的形状与叶脉，猜测它们如何适应环境。"], ["环境科学", "Environmental Sciences", "综合化学、生态与地球科学解释环境问题。可设计监测方案，判断开发项目对水体或土壤的影响。", "环境监测、影响评估、碳排放核算。", "温哥华", "学位或主修", "画出海滩垃圾的可能来源，设计一套采样和分类规则。"], ["地球与海洋科学", "Earth and Ocean Sciences", "研究岩石、海洋和气候系统的相互作用。结合野外采样、地质地图和海洋数据理解环境变化。", "地质调查、海洋观测、资源勘探。", "温哥华", "学位或主修", "画出厦门降雨从山坡流向大海的路径，标注沉积物去向。"], ["地质科学", "Geological Sciences", "学习矿物、岩石和地层的识别与形成过程。通过实地调查和岩芯记录推断地下构造。", "矿产勘探、地质制图、资源评估。", "温哥华", "学位或主修", "观察石材照片，按颜色和颗粒分类并指出还缺哪些判断依据。"], ["地球物理学", "Geophysics", "用地震波、磁场或重力数据推断地下结构。适合对数学、物理和科学编程感兴趣的学生。", "地震监测、物理勘探、地球数据分析。", "温哥华", "学位或主修", "在方格纸上利用三个距离圆定位一个假想震源。"], ["海洋学", "Oceanography", "研究海流、海水化学与海洋生态。通过观测和建模分析海水变暖或营养盐变化的影响。", "海洋生态调查、海洋监测、气候研究。", "温哥华", "学位或主修", "画河口与外海剖面，预测不同位置的盐度差异。"], ["大气科学", "Atmospheric Science", "学习天气系统、流体运动和数值模拟。可用气象站及卫星数据分析极端天气和能源需求。", "天气预报、气候风险分析、风能预测。", "温哥华", "学位或主修", "画厦门白天和夜晚的海陆风方向，用温差解释。"], ["地理科学", "Geographical Sciences", "研究地形、水文与地表过程。利用遥感和地理信息系统制作洪水风险图或土地覆盖地图。", "遥感制图、地理信息系统、空间分析。", "温哥华", "学位或主修", "手绘校园地图，分别标出树荫和人流，挑一个适合添座椅的点。"], ["自然资源保护", "Natural Resources Conservation", "学习保护生物学、生态调查和资源政策。评估道路或开发活动对栖息地连通性的影响。", "公园管理、生态保护、野生动物调查。", "温哥华", "学位或主修", "设计穿过湿地的步道，同时保留鸟类安静栖息区。"], ["森林资源管理", "Forest Resources Management", "学习森林清查、经营规划与资源评估。比较不同采伐方案对木材供应和森林更新的影响。", "森林调查、林业规划、林地资产管理。", "温哥华", "学位或主修", "假设一片林有一百棵树，比较两种采伐与补种方案。"], ["森林运营", "Forest Operations", "关注林区交通、机械作业与成本控制。可规划道路、运输路线及设备调度，重视现场安全。", "采伐规划、木材运输、林业生产管理。", "温哥华", "学位或主修", "给三个木材堆场规划运输路线，避开陡坡和居民区。"], ["森林科学", "Forest Sciences", "研究树木生理、病虫害和森林生态。通过样地长期监测判断森林对火灾或干旱的恢复情况。", "森林健康监测、林业研究、生态修复。", "温哥华", "学位或主修", "观察树木照片，列出测量树木健康状况的三种指标。"], ["木材产品加工", "Wood Products Processing", "学习木材特性、干燥、加工和自动化。用工艺数据减少板材损耗，改善成品质量。", "家具制造、工程木材、生产管理。", "温哥华", "学位或主修", "画出从一块木板切出四块书架隔板的方案，尽量减少边角料。"], ["生物经济科学与技术", "Bioeconomy Sciences and Technology", "研究如何把生物质转化为燃料、材料或化学品。需同时考虑工艺可行性、环境影响和成本。", "生物能源、可降解材料、绿色制造。", "温哥华", "学位或主修", "给木屑想出三种再利用办法，比较能耗、成本和市场需求。"], ["城市林业", "Urban Forestry", "学习树木管理、绿地规划和城市生态。可用树冠覆盖率与热岛数据确定优先绿化的街区。", "树木养护、公园管理、城市绿化规划。", "温哥华", "学位或主修", "标出上学路上缺乏树荫的地点，考虑树根、视线和行人空间。"], ["可持续发展", "Sustainability", "奥肯那根设环境分析、环境保护与管理、环境人文和绿色化学方向。选课会影响求职领域。", "可持续发展报告、碳管理、环境政策。", "奥肯那根", "学位或主修", "估算班级一周使用的一次性杯数，设计减量方案与衡量指标。"], ["淡水科学", "Freshwater Science", "研究湖泊、河流和流域中的水文与生态过程。可分析藻类暴发、水质变化与土地利用的关系。", "水质监测、流域管理、水生态保护。", "奥肯那根", "学位或主修", "为一条小溪选三个水质采样点，并解释为什么这样选。"], ["环境化学", "Environmental Chemistry", "研究污染物在水、空气和土壤中的迁移与反应。工作常涉及采样、仪器分析和质量保证。", "污染物分析、环境检测、绿色化工。", "奥肯那根", "学位或主修", "追踪雨水将路面污染物带入河流的过程，标出可检测环节。"], ["生态、进化与保护生物学", "Ecology, Evolution, and Conservation Biology", "学习种群动态、进化机制和生态调查。可用物种观测记录评估保护措施是否有效。", "物种监测、生态调查、栖息地修复。", "奥肯那根", "学位或主修", "在地图上圈出两个绿地，设计一条连接栖息地的生态走廊。"], ["原住民土地管理", "Indigenous Land Stewardship", "结合原住民知识、土地治理和生态保护。重视社区合作、当地历史与共同决策，需核对招生对象。", "土地规划、社区协调、资源保护。", "温哥华", "学位或主修", "设想社区要决定林地用途，列出先要征求哪些意见并说明理由。"], ["食品科学", "Food Science", "研究食品化学、微生物与加工工艺。可做配方试验、保质期评估或跟进工厂食品安全流程。", "食品研发、配方测试、质量管理。", "温哥华", "学位或主修", "对比两种饼干配料表，猜测哪些原料影响酥脆感。"], ["食品、营养与健康", "Food, Nutrition and Health", "从食品生产、消费行为和营养健康认识食品系统。适合在产品、消费者教育与健康推广之间探索。", "健康产品开发、营养推广、食品营销。", "温哥华", "学位或主修", "选一款饮料，区分包装上的营销用语与可验证的营养信息。"], ["应用动物生物学", "Applied Animal Biology", "研究动物行为、生理、营养与福利。可参与饲养方案评估，成为兽医还需另读兽医专业。", "动物营养、宠物产业、动物福利评估。", "温哥华", "学位或主修", "观察宠物活动视频，记录可见行为，区分行为与主观猜测。"], ["可持续农业与环境", "Sustainable Agriculture and Environment", "学习作物生长、土壤肥力与农田管理。通过田间试验比较不同灌溉、施肥方案的效果。原应用植物与土壤科学已停招，现可了解本方向。", "作物育种、智慧农业、土壤修复。", "温哥华", "学位或主修", "设计比较两种土壤保水能力的实验，写明控制变量。"], ["全球资源系统", "Global Resource Systems", "把农业、环境、经济与地区研究结合起来。适合关注粮食供应、国际发展和跨文化合作的学生。需先完成大学一年级课程，通常在大二或大三开始就读。", "农业贸易、粮食安全、国际发展项目。", "温哥华", "另需申请", "追踪一杯咖啡从种植到销售的旅程，列出用水与收入问题。"], ["建筑、景观建筑与城市设计", "Design in Architecture, Landscape Architecture and Urbanism", "通过设计工作室、制图和模型研究建筑与公共空间。申请设计岗位要准备作品集，注册建筑师另有要求。可先查设计学士的补充申请要求。", "建筑设计助理、城市设计、建筑可视化。", "温哥华", "学位或主修", "给小卧室画两版平面布置图，比较采光和通行空间。"], ["地理学与人文地理", "Geography", "研究人口迁移、住房、交通和城市发展。可结合访谈和空间数据比较不同社区的商业选址条件。", "商业选址、人口分析、城市研究。", "两校区", "学位或主修", "比较两个便利店选址，把周边人口、交通和竞争店铺标上地图。"], ["国际关系", "International Relations", "学习国际政治、经济和外交史。通过地区简报解释政策变化对机构或跨国企业的影响。", "国际事务、海外市场研究、跨国项目。", "两校区", "学位或主修", "模拟两个国家协商渔业资源，分别写出目标和可作出的让步。"], ["政治学", "Political Science", "研究政府制度、选举与政策制定。可从撰写政策简报、分析民意调查和追踪法规变化入手。", "政策分析、公共事务、政府关系。", "两校区", "学位或主修", "为校园手机使用规则写一份简报，列出支持和反对意见。"], ["哲学、政治与经济学", "Philosophy, Politics and Economics", "用哲学辨析价值取舍，用政治学理解制度，用经济学分析激励。奥肯那根设此主修。", "战略咨询、政策研究、行业分析。", "奥肯那根", "学位或主修", "分析公共停车费上涨，分别讨论公平、决策程序和经济激励。"], ["社会学", "Sociology", "研究社会结构、家庭和组织。练习设计调查、分析人口数据，评估社区服务是否覆盖目标群体。", "社会调查、用户研究、社区服务。", "两校区", "学位或主修", "设计三道中立问题调查同学通勤时间，避免诱导答案。"], ["人类学", "Anthropology", "通过田野观察和深度访谈理解人的习惯。适合愿意长期接触不同群体并整理定性资料的学生。", "田野调查、消费者洞察、文化保护。", "两校区", "学位或主修", "回忆家庭聚餐的座位习惯，提出两种可能的文化解释。"], ["哲学", "Philosophy", "学习逻辑、伦理与论证。可围绕数据隐私或科技使用撰写分析，搭配行业课程增强求职针对性。", "科技伦理、政策研究、分析写作。", "两校区", "学位或主修", "为学校是否应该强制参加志愿服务写一正一反两条论证。"], ["历史学", "History", "学习分析档案、辨别证据和比较不同叙述。可参与展览资料整理、史料数字化或事实核查。", "档案管理、出版编辑、博物馆教育。", "两校区", "学位或主修", "选一个历史事件，比较两种叙述如何取舍事实。"], ["社会工作", "Social Work", "学习个案评估、社会政策和实务沟通。温哥华 BSW 通常须先修满符合要求的 60 学分或具备合资格学位。", "社区服务、家庭支持、医疗社会工作。", "温哥华", "另需申请", "为刚转学的虚构学生列出可用资源和优先求助顺序。"], ["性别、种族与社会公正研究", "Gender, Race, Sexuality and Social Justice", "研究制度与文化如何影响不同群体。可通过调查服务使用差异，为公益项目提出改进建议。", "社会研究、公益项目、组织发展。", "温哥华", "学位或主修", "检查一份活动通知是否无意中排除了部分学生，并改写。"], ["原住民研究", "Indigenous Studies", "从原住民历史、文化和当代治理理解公共事务。相关工作重视社区关系与尊重当地合作规范。", "文化保护、社区发展、公共事务。", "两校区", "学位或主修", "从土地管理者和社区成员的视角分别拟三道访谈问题。"], ["宗教学", "Study of Religion", "从历史与社会角度研究宗教实践。可参与文化教育、社区项目或跨文化沟通工作。", "跨文化交流、公益服务、文化研究。", "温哥华", "学位或主修", "比较两个节日的仪式与社会功能，标出需要查证的地方。"], ["跨学科研究", "Interdisciplinary Studies", "围绕主题组合多门学科，例如将经济、地理和政治用于住房研究。建议保留完整项目作为求职样本。", "项目协调、政策研究、文化传播。", "温哥华", "学位或主修", "选交通拥堵为题，从经济、地理和社会三个角度列问题。"], ["英语语言与文学", "English", "学习文学分析、语言表达和论证。可用编辑稿、专题文章或品牌案例展示不同文体的写作能力。", "出版编辑、品牌文案、企业传播。", "两校区", "学位或主修", "把一段英语课文改写成一则短新闻，比较语气变化。"], ["语言学", "Linguistics", "研究语音、语法与语义。做语言技术可补编程，做本地化则要积累术语管理和翻译经验。", "语言数据分析、软件本地化、语音技术。", "温哥华", "学位或主修", "给三个中文句子标主语和谓语，再找一个例外。"], ["言语科学", "Speech Sciences", "研究言语产生、听觉和语言发展。可做语音数据标注与实验支持，言语治疗通常需专业研究生训练。", "儿童语言研究、语音识别、康复辅助。", "温哥华", "学位或主修", "读出爸、怕、妈，观察嘴唇和气流变化并作记录。"], ["法语", "French", "学习法语写作、文学与法语地区文化。双语工作重视实际听说读写水平，可准备双语报告。", "双语公共服务、翻译、国际商务。", "两校区", "学位或主修", "找五个生活中的法语品牌词，整理拼写和含义。"], ["西班牙语及西语研究", "Hispanic Studies", "同时学习西班牙语和相关地区文化。可将语言能力与市场分析、外贸流程或商务谈判结合。", "拉美市场拓展、贸易、翻译。", "按方向查", "合并介绍", "给厦门设计一份西语游客导览提纲，圈出最想学的五个词。"], ["亚洲研究", "Asian Studies", "研究亚洲不同地区的历史、语言和社会。建议选定一个地区，配合当地语言与行业知识。", "亚太市场研究、跨国业务、文化交流。", "温哥华", "学位或主修", "选择两座亚洲港口城市，拟一份文化差异调查提纲。"], ["欧洲研究及欧洲语言文化", "European Studies", "涵盖不同欧洲语言与文化项目。语言能力配合国际商务、出版或文化活动经验更易展示专长。", "欧洲市场拓展、文化交流、翻译。", "按方向查", "合并介绍", "比较两个欧洲城市的文化节海报，分析各自面向谁。"], ["加拿大、美国及拉美研究", "Regional Studies", "这几类区域研究分别关注不同地区。可选取一个行业，比较当地政策、市场结构和消费习惯。", "区域研究、贸易分析、公共政策。", "按方向查", "合并介绍", "选一个出口商品，列出研究北美和拉美市场时要比较的问题。"], ["古代地中海、近东及中世纪研究", "Ancient Mediterranean and Near Eastern Studies / Medieval Studies", "涉及多个历史研究方向。通过文本、遗迹与器物研究古代社会，专业研究常需古典语言训练。", "文化遗产保护、考古助理、博物馆工作。", "温哥华", "合并介绍", "给一件古代器物写展签，把已知事实与猜测分开。"], ["原住民语言及濒危语言研究", "Indigenous and Endangered Languages", "学习语言记录、复振与教学材料制作。具体项目可能有社区合作或语言背景要求，须逐项查询。", "语言记录、社区教育、文化传承。", "按方向查", "合并介绍", "试写一份家乡方言词汇表，记录读音、含义与使用场景。"], ["媒体研究", "Media Studies", "结合传播理论和数字媒体制作。可策划一个跨平台专题，用受众反馈和传播数据改进内容。", "新媒体运营、广告策划、品牌传播。", "两校区", "学位或主修", "把同一则校园新闻改成短视频提纲和图文推送，比较重点。"], ["电影制作", "Film Production", "学习分镜、拍摄、收音与剪辑。建议保留短片和幕后资料，说明本人负责的制作环节。", "摄影、剪辑、制片、导演。", "温哥华", "学位或主修", "拍摄三个镜头讲一个无对白的故事，换顺序看看意义是否改变。"], ["电影研究", "Cinema Studies", "研究电影史、视听语言和产业结构。适合喜欢写影评、策划主题放映或分析观众市场的学生。", "电影发行、影视策划、版权运营。", "温哥华", "学位或主修", "回看一段电影，记录镜头切换与音乐如何影响情绪。"], ["创意写作", "Creative Writing", "通过写作工作坊练习小说、剧本和非虚构写作。可用剧本片段或互动叙事样本申请内容岗位。", "编剧、游戏叙事、出版、广告文案。", "两校区", "学位或主修", "以错过末班车为题，用两个人的视角各写一小段。"], ["视觉艺术", "Visual Art", "通过绘画、摄影、装置或数字媒介发展个人创作。应按岗位筛选作品，并展示从草图到成品的过程。", "插画、数字艺术、视觉设计。", "两校区", "学位或主修", "用三种构图画同一个杯子，比较画面传达的情绪。"], ["艺术史", "Art History", "研究艺术作品、历史语境和展览实践。可尝试撰写展签、整理藏品信息或协助策展研究。", "策展助理、画廊运营、艺术品管理。", "两校区", "学位或主修", "给一幅画写八十字展签，解释一处细节与时代背景的关系。"], ["音乐", "Music", "根据方向学习演奏、作曲、音乐史与理论。演出与制作岗位常用试演、录音或乐谱评价能力。", "演奏、音乐制作、影视配乐。", "温哥华", "学位或主修", "听一首歌，标出节奏、旋律与乐器变化最明显的三处。"], ["表演", "Acting", "训练台词、形体与角色塑造。准备不同风格的试镜片段，积累舞台和镜头前的表演经验。", "影视表演、舞台演出、配音。", "温哥华", "学位或主修", "用三种不同情绪朗读同一句台词，录音比较语速和停顿。"], ["戏剧设计与制作", "Theatre Design and Production", "学习布景、服装、灯光和舞台技术。作品集可包含设计图、预算、技术清单与演出照片。", "舞台设计、灯光设计、演出制作。", "温哥华", "学位或主修", "给一段校园短剧画舞台平面图，标出走位、道具和灯光。"], ["戏剧研究", "Theatre Studies", "从戏剧史、文本与演出分析理解剧场。可通过剧目研究、艺术节实习和观众活动积累经验。", "剧目策划、艺术管理、戏剧教育。", "温哥华", "学位或主修", "比较同一段戏用喜剧和悲剧方式呈现时需要改变什么。"], ["临床医学", "Doctor of Medicine (MD)", "学习诊断与临床照护。UBC 通常要求至少 90 个大学学分并限制申请身份，毕业后还需住院医师培训与注册。普通国际学生通常不符合申请资格。", "家庭医生、专科医生、临床研究。", "两校区", "后续学位", "把虚构的就诊对话整理成时间线，分清事实和需要追问的信息。"], ["牙医学", "Doctor of Dental Medicine (DMD)", "学习口腔疾病诊断、修复和临床治疗。先完成规定大学课程，再申请专业学位，毕业后须满足执业要求。", "牙医、口腔医疗、牙科诊所运营。", "温哥华", "后续学位", "用纸画出牙齿结构模型，向家人解释各部分名称。"], ["药剂学", "Entry-to-Practice PharmD", "学习药物治疗与患者用药管理。UBC 入门执业项目要求至少 60 个合格学分，申请截止时须为加拿大公民或永久居民。", "医院药剂师、社区药剂师、临床药学。", "温哥华", "后续学位", "给虚构药房设计取件核对流程，考虑同名顾客如何避免混淆。"], ["法律", "Juris Doctor (JD)", "学习判例分析、法律研究和写作。常规申请一般须完成至少 90 学分并提交 LSAT，成为律师另需满足当地要求。", "律师、企业法务、合规管理。", "温哥华", "后续学位", "针对一次虚构网购纠纷，分别列出双方的主张和证据。"], ["教育学", "Bachelor of Education (BEd)", "常规师范路径通常先完成本科学位，再学习课程设计、课堂管理和教学实习。应按目标学段提前修读所需课程。", "中小学教师、课程开发、教育服务。", "两校区", "后续学位", "用三种方式解释一道初中数学题，请家人说哪一种最清楚。"]];
+// 自我探索工具。维度依次为方向、目录编号、活动、学科、偏好、常见困难和体验。
+const tracks=[
+ ['经济与财务',[12,1,2],'从小店账本找出“生意好却没留住钱”的原因',[0,4],[0,2],'经济学涉及数学建模，会计和金融也要反复核对数字。','把 100 元进货、160 元赊销记进账本，分别算利润和手头现金。'],
+ ['经营与供应链',[9,3,4],'给校园义卖排班、备货，再想办法吸引顾客',[0,3,5],[2,3],'大量沟通之外还要用数据做预测、处理突发状况。','给运动会饮料摊估算备货量，再想一想下雨怎么办。'],
+ ['计算与数据',[15,17,18],'整理一堆公交到站记录，让电脑预测等车时间',[0,1],[0,1],'编程需要反复排错，统计和数据课程离不开概率及数学。','记录 6 次等车时间，比较平均数和中位数哪个更有用。'],
+ ['工程与智能设备',[21,22,16],'拆解一台扫地机器人的工作原理，想办法让它少碰壁',[0,1],[1,2],'需要持续学习数学、物理，设计也要接受实测检验。','画出机器人发现障碍、转向、继续前进的判断流程。'],
+ ['物质与基础科学',[51,52,28],'弄明白同样大小的冰块为什么在不同材料上融化速度不同',[0,1,2],[0,1],'实验记录和公式推导都很重要，独立科研常需深造。','分别预测冰块在金属盘与木板上的变化，写下如何公平比较。'],
+ ['生命、食品与药物',[37,78,35],'调查面包发酵、食品变质或药物起效背后的机制',[2,6],[0,1],'实验需要细致记录。药物科学不能直接取得药剂师资格。','比较两款酸奶的配料和营养标签，提出一个能用实验验证的问题。'],
+ ['人体运动与心理',[47,48,49],'研究运动、睡眠或情绪怎样影响同学的学习状态',[6,3,0],[3,0],'会接触统计和研究方法，成为临床心理或物理治疗专业人员还需继续训练。','想一个公平比较睡眠与注意力的办法，列出两个干扰因素。'],
+ ['海洋、生态与环境',[59,63,66],'调查厦门海边垃圾来自哪里，并设计可验证的改善方案',[5,6,2],[1,0],'调查可能需要到户外，也要处理测量误差和数据分析。','画一段海岸线，安排三个取样点，说明如何避免潮汐造成偏差。'],
+ ['社会与公共议题',[88,86,85],'采访不同居民，分析老城区发展旅游的收益和代价',[4,3,5],[3,4],'需要查资料、读长文、比较相反观点，部分岗位有资格限制。','分别从居民和店主角度写出一条反对限流的理由，再找反证。'],
+ ['语言与人文',[97,98,102],'比较同一件事的两种写法，分析用词对读者判断的影响',[3,4,7],[4,3],'需要精读与持续写作，语言学还涉及结构分析。','找两个讲同一事件的标题，圈出暗示立场的词并改成中性表述。'],
+ ['影像与创意表达',[107,108,110],'写一个故事，把厦门的一条老街拍成短片',[3,7,8],[4,1],'作品要反复修改，部分项目要另交作品集或样片。','用六格分镜讲述一次错过公交的经历，试着删掉一格。'],
+ ['城市与空间设计',[83,84,23],'重新设计校门口的人行道和公交站，让放学时更顺畅',[5,1,8],[1,2],'设计重作品，地理重空间分析，土木重数学和物理。注册建筑师有额外要求。','画出校门口三条人流路线，选择一处拥堵点并标注改法。']
+];
+const questions=(()=>{
+ const q=[];
+ function add(group,title,options,hint='',max=1){q.push({group,title,hint,max,...(options?{options}:{})})}
+ const g='高中起点',s='兴趣体验',c='情境选择',p='学习与计划',f='补充说明';
+ add(g,'你高考的首选科目是？',['物理','历史','其他课程体系或暂不确定'],'只用于提醒核对先修课程，不限制你探索其他方向。');
+ add(g,'再选科目是哪两门？',['化学＋生物','化学＋政治','化学＋地理','生物＋政治','生物＋地理','政治＋地理','其他或暂不确定']);
+ add(g,'哪几类课程你相对学得顺？',['数学','物理','化学','语文与写作','历史或政治','地理','生物','英语','美术、音乐或技术','暂时说不准'],'可以按平时完成作业的感受选择。',3);
+ add(g,'哪类任务现在最让你吃力？',['数学计算与推理','物理建模与空间想象','化学、生物或实验','阅读长文与写作','公开表达与协作','暂时没有明显短板'],'只用来提示可能需要补的基础。');
+ tracks.forEach(r=>add(s,'你愿意花一个下午做这件事吗？',['很想动手试试','愿意了解','不太想做','没接触过，暂时说不准'],r[2]+'。先不考虑分数和就业。'));
+ const scenes=[
+ ['班级要办跳蚤市场，你想负责哪件事？',['核算成本和利润','策划宣传和备货','编个小工具整理订单','搭建可折叠展台']],
+ ['学校开展海边研学，你愿意选哪个课题？',['比较不同沙粒的吸热速度','探究藻类的生长条件','观察沙地行走对体力的影响','调查海滩废弃物的分布']],
+ ['如果参与一项街区改造，你更想做什么？',['了解不同群体的诉求','整理街巷故事和方言','拍一段宣传片','设计街道与休息空间']]
+ ];
+ scenes.forEach(([title,ops])=>add(c,title,[...ops,'都拿不准，先看看']));
+ add(c,'完成一项任务，什么最让你有成就感？',['用证据解释了原因','做出了能用的东西','改善了效率或收益','真正帮到了别人','表达出自己的独特想法','暂时说不准'],'按你的真实感受选择。',2);
+ add(p,'一篇陌生的英文科普短文，你现在能读到什么程度？',['能独立读懂并概括','查少量词能读懂大意','需要逐句翻译','还没试过'],'没上过英语培训班也没关系，按实际感受回答。');
+ add(p,'为一个喜欢的职业，你怎样看待继续深造？',['更想本科毕业就工作','可以再读一两年','愿意长期深造或准备执业资格','还没有想好']);
+ add(p,'你现在考虑的升学路线是？',['主要准备国内高考','主要考虑 UBC 本科','国内和海外同时了解','先找方向，再决定去哪里']);
+ add(p,'你愿意怎样开始验证专业兴趣？',['动手做个小项目','先看真实课程与作业','找在读学生聊一聊','先比较工作内容和招聘条件']);
+ add(f,'有哪件事让你做起来忘了时间？',null,'选填。写一次真实经历，也可以用中文短句。文字仅供回传后解读，不参与自动推荐。',0);
+ add(f,'选专业时，你还有什么顾虑或要求？',null,'选填。例如想留在福建、家庭预算、最不想做的工作或最近的英语成绩。请勿填写姓名和联系方式。',0);
+ q[2].exclusive=9;q[19].exclusive=5;
+ return q;
+})();
+function assess(answers){
+ const a=i=>Array.isArray(answers[i])?answers[i]:[],v=i=>a(i)[0];
+ const rated=[],tips=[],subjects=a(2),prefs=a(19);
+ const gaps=[[0,2,3,4],[3,4,11],[4,5,6,7],[8,9,10],[1,6,8],[]][v(3)]||[];
+ tracks.forEach(([title,ids,task,skills,values,watch,tryIt],i)=>{
+  const grade=v(4+i),scene=v(16+Math.floor(i/4))===i%4;
+  const skill=skills.filter(x=>subjects.includes(x)),value=values.find(x=>prefs.includes(x));
+  // 自选兴趣和情境证据优先，学科与偏好仅作弱支持。明确不愿做的任务不主动推。
+  const score=([5,3,-6,0][grade]||0)+(scene?3:0)+Math.min(2,skill.length)+(value!==undefined?1:0);
+  const reasons=[];
+  if(grade===0||grade===1)reasons.push((grade===0?'很想尝试':'愿意了解')+'“'+task+'”');
+  if(scene)reasons.push('在情境题中选择了“'+questions[16+Math.floor(i/4)].options[i%4]+'”');
+  if(skill.length)reasons.push('相对擅长'+skill.map(x=>questions[2].options[x]).join('、'));
+  if(value!==undefined)reasons.push('看重“'+questions[19].options[value]+'”');
+  if(gaps.includes(i))watch='你提到“'+questions[3].options[v(3)]+'”有难度，先试一次入门作业。'+watch;
+  let list=ids.slice();
+  if(i===4&&subjects.includes(2)&&!subjects.includes(1))list=[52,28,51];
+  if(i===5&&v(21)===0)list=[78,35,37];
+  if(i===11&&subjects.includes(5))list=[84,83,23];
+  const why=grade===2?'这组任务你不太想做，仅作反向对照，看看具体不喜欢哪一环。':reasons.length?'你'+reasons.join('，')+'。':'暂时缺少判断依据，可以通过一次体验来排除或保留这个方向。';
+  rated.push({title,ids:list,why,watch,tryIt,score,i,direct:grade===0||grade===1||scene});
+ });
+ const informative=rated.filter(r=>r.direct&&r.score>0).length;
+ const flat=new Set(Array.from({length:12},(_,i)=>v(i+4))).size===1;
+ rated.sort((x,y)=>y.score-x.score||x.i-y.i);
+ const uncertain=informative<3||flat||rated[0].score===rated[3].score||rated[2].score<3;
+ let picks=rated.slice(0,rated[3].score>=3&&rated[2].score===rated[3].score?4:3);
+ if(flat&&v(16)===4&&v(17)===4&&v(18)===4){
+  const apriori=[2,7,10,3,6,9,4,8,11,5,0,1];
+  const pool=rated.slice().sort((x,y)=>y.score-x.score||apriori.indexOf(x.i)-apriori.indexOf(y.i));
+  picks=[];
+  for(const r of pool)if(!picks.some(p=>Math.floor(p.i/4)===Math.floor(r.i/4)))picks.push(r);
+ }
+ if(uncertain)tips.push('兴趣线索较少或比较接近，以下方向用来做对照，顺序没有高低。请尝试后再选一次。');
+ if(picks.some(r=>[2,3,4,5,6,7,11].includes(r.i))){
+  tips.push((v(0)===1?'你首选历史。':v(0)===0?'你首选物理。':'')+([3,4,5].includes(v(1))?'你没有再选化学。':'')+'理工与生命类方向要逐校核对数学、物理、化学等先修要求，兴趣相符不代表符合报考条件。');
+ }
+ const english=['读一页专业介绍，用英语概括三个要点。','试读一页课程介绍，整理专业词，再用中文复述。','先读一小段双语科普，逐步减少翻译，再试着写一句英文摘要。','先试读 150 词左右的英文科普，记录读懂多少、用了多久。'];
+ tips.push('英语准备：'+english[v(20)]+'英语自评不参与方向排序，也不能代替语言成绩。');
+ tips.push(['想尽早就业，先看本科应届生能申请的岗位，把需读研或持证的单列。','可接受短期深造，先核对目标职业要求的学制和实习时间。','愿意深入学习，可以从目标职业倒推所需学位、执业训练和费用。','还没决定是否深造，给每个专业各找一条本科就业和继续读书的路径。'][v(21)]);
+ tips.push(['以国内为主时，把 UBC 的关键词换成国内相近专业，按福建当年招生计划、选科和位次筛校。','考虑 UBC 本科，尽快核对申请截止日、课程要求、语言证明与成绩提交方式。','把福建高考志愿和 UBC 申请分成两张时间表，分别核对选科、英语与截止日。','先看课程和工作任务，再分别查国内与 UBC 的申请要求。'][v(22)]);
+ tips.push(['本周挑两组，各做一次上面的体验，记下还想不想继续。','各找一门大一课程，比较作业中最喜欢和最抗拒的部分。','问一位在读学生，过去一周最费时间的作业是什么。','各找两条初级岗位招聘说明，标出实际任务和学历要求。'][v(23)]);
+ return {picks:picks.map(({title,ids,why,watch,tryIt})=>({title,ids,why,watch,tryIt})),tips,uncertain};
+}
+
+const byId=id=>document.getElementById(id),storeKey='xm-ubc-2027.1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={answers:[],index:0,done:false,favs:[]},canStore=true,toastTimer;
+function toast(text){
+ const el=byId('toast');clearTimeout(toastTimer);el.textContent=text;
+ toastTimer=setTimeout(()=>el.textContent='',2800)
+}
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify(state));canStore=true}
+ catch(e){if(canStore)toast('此浏览器无法保存进度，请保持页面打开并复制结果。');canStore=false}
+}
+try{
+ const prev=JSON.parse(localStorage.getItem(storeKey));
+ if(prev&&Array.isArray(prev.answers)){
+  state.answers=questions.map((q,i)=>{
+    const a=prev.answers[i];
+    return !q.max?typeof a==='string'?a.slice(0,2000):'':Array.isArray(a)?[...new Set(a.filter(v=>Number.isInteger(v)&&q.options[v]!=null))].slice(0,q.max):[];
+  });
+  while(state.answers.length&&!state.answers[state.answers.length-1].length)state.answers.pop();
+  state.index=Number.isInteger(prev.index)&&questions[prev.index]?prev.index:0;
+  state.done=!!prev.done&&questions.every((q,i)=>!q.max||state.answers[i].length);
+  state.favs=Array.isArray(prev.favs)?[...new Set(prev.favs.filter(i=>Number.isInteger(i)&&programs[i-1]))]:[];
+ }
+ localStorage.setItem(storeKey,JSON.stringify(state));
+}catch(e){canStore=false}
+function showPage(html,active='quiz'){
+ const main=byId('main');main.innerHTML=html;
+ for(const [id,key] of [['aQuiz','quiz'],['aList','list']]){
+  const btn=byId(id);btn.classList.toggle('active',active===key);
+  if(active===key)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')
+ }
+ if(document.activeElement!==document.body)main.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function home(){
+ const started=state.index>0||state.answers.some(a=>a&&a.length);
+ showPage(`<section class="hero"><div class="intro">
+ <div class="eyebrow">厦门高三　/　2027 高考</div>
+ <h1>我适合学什么专业？</h1>
+ <p class="lead">从你愿意做的事开始，找出 3–4 个值得试试的方向。用 UBC 的课程和职业案例做参考，国内选专业也能用。</p>
+ <div class="actions"><button class="primary" onclick="resume()">${state.done?'查看我的结果':started?'继续答题':'开始问卷'}　→</button><button class="secondary" onclick="catalog()">浏览专业清单</button></div>
+ <div class="meta small">${state.done?'已完成问卷，可复制回传':started?'进度 '+(state.index+1)+' / '+questions.length+' 题':questions.length+' 题 · 约 6–9 分钟'}　·　支持离线使用</div>
+ </div>${byId('art').innerHTML}</section>
+ <div class="grid">
+ <section class="card"><div class="eyebrow">01　问卷评估</div><h3>还没想好，很正常</h3>
+ <p>按自己的真实感受选。没参加过英语培训也没关系，英语自评只用于给出准备建议。</p>
+ <p class="small muted">结果会解释推荐原因和学习难点，不预测录取概率。</p></section>
+ <section class="card"><div class="eyebrow">02　专业清单</div><h3>121 项专业与方向</h3>
+ <p>从喜欢的学科或职业搜起，看看大学学什么，再用 15 分钟做一次小体验。</p>
+ <button class="secondary" onclick="catalog(true)">☆ 我的收藏（${state.favs.length}）</button></section></div>
+ <details style="font-size:15px;line-height:1.75">
+<summary>厦门高三生必看 · 2027 秋季申请与高考</summary>
+<p><b>如果想在 2027 年秋季入读 UBC，请现在查申请进度。</b>常规申请截止为 2027 年 1 月 15 日（太平洋时间），英语达标证明一般须在 2 月 15 日前提交。个别项目和奖学金可能更早截止，别等高考出分才开始。</p>
+<p><b>只有校内英语学习经历，先核对证明方式。</b>例如，两校区常规本科认可学术类雅思，同一次总分至少 6.5、各项至少 6.0，不接受单科重考。还有其他达标方式。校内英语分数不能直接换算为雅思成绩，问卷也不据此排除专业。</p>
+<p>先选校区和学位，按中国高中课程核对先修课，再按申请系统的清单安排成绩单、会考及高考材料。若时间紧，先评估考试、出分与送分是否来得及，再决定是否考虑下一申请季。</p>
+<p><b>福建高考照常准备。</b>确认报名及现场确认已完成，若有疑问及时问班主任或报名点。把感兴趣的方向与国内高校的课程逐一对照，再看 2027 年在闽招生计划、选考科目要求和高考位次。中外同名专业可能课程不同。</p>
+<p>官方查询（需联网）<br>
+<a target="_blank" rel="noopener noreferrer" href="https://you.ubc.ca/applying-ubc/dates-deadlines/">UBC 申请日历</a> · <a target="_blank" rel="noopener noreferrer" href="https://you.ubc.ca/applying-ubc/requirements/international-high-schools/">国际高中申请条件</a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://you.ubc.ca/applying-ubc/requirements/english-language-competency/">温哥华英语要求</a> · <a target="_blank" rel="noopener noreferrer" href="https://you.ubc.ca/applying-ubc/requirements/english-language-competency-ok/">奥肯那根英语要求</a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://www.eeafj.cn/">福建省教育考试院</a> · <a target="_blank" rel="noopener noreferrer" href="https://jyt.fj.gov.cn/xxgk/zywj/202609/t20260924_7217640.htm">福建省 2027 高考报名通知</a></p>
+</details>
+
+ <div class="foot">${canStore?'答题和收藏仅保存在当前浏览器，换设备或重新下载可能无法恢复。':'此处无法保存进度，请勿关闭页面。'}<br>不会自动发送答案。完成后建议复制结果留存。<br><button class="ghost danger" onclick="eraseDevice()">清除本机答卷和收藏</button></div>`,'home')
+}
+function eraseDevice(){
+ if(!confirm('将清除此浏览器中的答卷和专业收藏，无法恢复。继续吗？'))return;
+ state={answers:[],index:0,done:false,favs:[]};save();home();toast('已清除本页答卷和收藏。')
+}
+const fields=['商科与经济','计算机与数据','工程与制造','生命科学与健康','基础理学','环境与自然资源','食品与农业','建筑与城市','人文与社会科学','语言与文化','传媒与艺术','后续专业学位'];
+function groupOf(id){return fields[[14,20,33,50,58,77,82,84,96,106,116,121].findIndex(v=>id<=v)]}
+const labelNo=id=>String(id).padStart(3,'0');
+function item(id){
+ const [name,en,,,campus,route]=programs[id-1];
+ return `<button class="item" onclick="detail(${id})"><span class="num">${labelNo(id)}</span><div><strong>${esc(name)}</strong><small>${esc(en)}</small><small>${campus} · ${route}</small></div><span class="icon" data-fav="${id}" aria-hidden="true">${state.favs.includes(id)?'★':'›'}</span></button>`
+}
+let favoritesOnly=false;
+function catalog(only=false){
+ favoritesOnly=only===true;
+ const select=(id,label,opts)=>`<select aria-label="${label}" id="${id}" onchange="drawList()"><option value="">${label}</option>${opts.map(x=>'<option>'+x+'</option>').join('')}</select>`;
+ showPage(`<div class="eyebrow">UBC　/　温哥华与奥肯那根</div><h1>专业清单</h1>
+ <p class="muted">包含学位、主修和细分方向等 121 项。点击专业查看学习内容、就业方向与申请提醒。</p>
+ <section class="filters"><input id="search" type="search" aria-label="查找专业" placeholder="搜专业、职业、英文或编号" oninput="drawList()">
+ ${select('field','全部学科',fields)}${select('campus','全部校区',['温哥华','奥肯那根','按方向查'])}${select('route','全部路径',[...new Set(programs.map(x=>x[5]))])}</section>
+ <div class="row"><span id="total" role="status"></span><div><button id="stars" class="secondary" onclick="favoritesOnly=!favoritesOnly;drawList()"></button><button class="ghost" onclick="catalog()">重置筛选</button></div></div>
+ <section id="browse"></section><button hidden class="secondary backtop" onclick="window.scrollTo(0,0)">回到筛选 ↑</button>`,'list');
+ drawList()
+}
+function drawList(){
+ const term=byId('search').value.trim().toLowerCase(),field=byId('field').value,campus=byId('campus').value,route=byId('route').value;
+ const list=[];
+ programs.forEach((p,i)=>{
+  const id=i+1;
+  if(favoritesOnly&&!state.favs.includes(id)||field&&field!==groupOf(id)||route&&route!==p[5])return;
+  if(campus&&campus!==p[4]&&!(campus!=='按方向查'&&p[4]==='两校区'))return;
+  if(term&&(/^\d+$/.test(term)?Number(term)!==id:!term.split(/\s+/).every(t=>(groupOf(id)+' '+p.join(' ')).toLowerCase().includes(t))))return;
+  list.push(item(id))
+ });
+ byId('total').textContent='共 '+list.length+' 项';
+ const stars=byId('stars');stars.textContent=(favoritesOnly?'★ 已筛选收藏':'☆ 只看收藏')+' '+state.favs.length;
+ stars.setAttribute('aria-pressed',String(favoritesOnly));
+ byId('browse').innerHTML=list.length?'<div class="list">'+list.join('')+'</div>':`<p class="notice">${favoritesOnly&&!state.favs.length?'还没有收藏。打开感兴趣的专业，点「加入收藏」即可。':'没有符合条件的专业，试试缩短关键词或减少筛选条件。'}</p><button class="secondary" onclick="catalog()">查看全部专业</button>`
+}
+function toggleFav(id){
+ const has=state.favs.includes(id);if(has)state.favs=state.favs.filter(x=>x!==id);else state.favs.push(id);
+ save();byId('bookmark').textContent=has?'☆ 加入收藏':'★ 已收藏 · 取消';byId('bookmark').setAttribute('aria-pressed',String(!has));
+ document.querySelectorAll('[data-fav="'+id+'"]').forEach(el=>el.textContent=has?'›':'★');
+}
+function detail(id){
+ const [name,en,learn,jobs,campus,route,task]=programs[id-1],pop=byId('pop');
+ const reminder=({
+  '细分方向':'通常先申请相应学位，再选择细分方向。留意主修和选项的申请时间。',
+  '学位或主修':'部分学位入学后还要申请主修。先查所在校区的高中课程、语言和专业分流要求。',
+  '合并介绍':'同一条目可能包含不同课程或校区，申请条件须分开核对。',
+  '另需申请':'可能涉及大学先修学分、身份或单独选拔，请查看该项目的申请细则。',
+  '后续学位':'通常要先取得一定大学学分或学位，不能直接按普通高中直录项目规划。'
+ })[route];
+ pop.innerHTML=`<div class="row bar"><div class="eyebrow">${labelNo(id)}　/　${groupOf(id)}</div><button class="ghost" onclick="closeDetail()">关闭 ×</button></div>
+ <h2 id="dialogtitle">${esc(name)}</h2><p class="muted">${esc(en)}</p><span class="pill">${campus}</span> <span class="pill">${route}</span>
+ <h3>会学什么</h3><p>${esc(learn)}</p><h3>未来可以做什么</h3><p>${esc(jobs)}</p>
+ <p class="small muted">部分职业需继续深造或取得当地执业资格。</p>
+ <div class="experience"><b>15 分钟体验</b><p>${esc(task)}</p></div>
+ <h3>申请提醒</h3><p>${reminder}</p><p class="small muted">英文名称仅供检索。国内同名专业的课程和招生要求可能不同。</p>
+ <div class="actions"><button id="bookmark" class="primary" aria-pressed="${state.favs.includes(id)}" onclick="toggleFav(${id})">${state.favs.includes(id)?'★ 已收藏 · 取消':'☆ 加入收藏'}</button><button class="secondary" onclick="closeDetail()">返回</button></div>`;
+ if(typeof pop.showModal==='function')pop.showModal();else pop.setAttribute('open','');
+ pop.scrollTop=0
+}
+function closeDetail(){
+ const pop=byId('pop');if(typeof pop.close==='function')pop.close();else{pop.removeAttribute('open');refreshAfterDetail()}
+}
+function refreshAfterDetail(){if(byId('browse'))drawList()}
+byId('pop').addEventListener('close',refreshAfterDetail);
+byId('pop').addEventListener('click',e=>{
+ if(e.target!==byId('pop'))return;
+ const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail()
+});
+window.addEventListener('scroll',()=>{
+ const jump=document.querySelector('.backtop');if(jump)jump.hidden=window.scrollY<420;
+},{passive:true});
+
+// 答案只写入本机 state，回传需由学生主动复制或下载。
+function flowLetter(i){return String.fromCharCode(65+i)}
+function flowChoices(i){
+ const q=questions[i],v=state.answers[i];
+ return Array.isArray(v)?Array.from(new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<q.options.length))).sort((a,b)=>a-b).slice(0,q.max):[];
+}
+function flowText(i){return typeof state.answers[i]==='string'?state.answers[i]:''}
+function flowMissing(){return questions.findIndex((q,i)=>q.max&&!flowChoices(i).length)}
+function resume(){
+ if(state.done&&flowMissing()<0)return flowResults();
+ if(state.done){state.done=false;state.index=flowMissing()}
+ if(!questions[state.index])state.index=0;
+ const i=state.index,q=questions[i],n=questions.length,sel=q.max?flowChoices(i):[],complete=flowMissing()<0;
+ const label=q.max>1?'最多选 '+q.max+' 项':q.max?'单选':'选填';
+ const scene=i>=4&&i<16;
+ const title=scene?q.hint.split('。')[0]:q.title;
+ const hint=scene?q.title+' 先不考虑分数和就业。':q.hint;
+ showPage(`<section class="panel">
+  <div class="row"><span class="eyebrow">${esc(q.group)} · ${label}</span><strong>${i+1} / ${n}</strong></div>
+  <div class="progress"><i style="width:${100*(i+1)/n}%"></i></div>
+  <h2 id="flowQ">${esc(title)}</h2>${hint?'<p class="muted">'+esc(hint)+'</p>':''}
+  ${q.max?`<div class="options" role="group" aria-labelledby="flowQ">${q.options.map((op,j)=>`<button class="option" aria-pressed="${sel.includes(j)}" onclick="flowChoose(${j})"><b>${flowLetter(j)}</b><span>${esc(op)}</span></button>`).join('')}</div>`:
+  `<textarea id="flowInput" aria-labelledby="flowQ" placeholder="可以跳过，最多 500 字" maxlength="500" oninput="flowWrite(this.value)"></textarea><div class="row"><small>复制答卷时会包含这段文字。</small><small id="flowCount">${flowText(i).length} / 500</small></div>`}
+  <div class="actions"><button class="secondary" onclick="${i?'flowGoto('+(i-1)+')':'home()'}">${i?'上一题':'回首页'}</button><button class="primary" id="flowNext" ${q.max&&!sel.length?'disabled':''} onclick="flowNextStep()">${i===n-1?'查看推荐':'下一题'}</button></div>
+  ${complete&&i<n-1&&(i<23||state.answers.length>=n)?'<button class="ghost" onclick="flowFinish()">直接查看更新结果</button>':''}
+ </section>`);
+ if(!q.max)document.getElementById('flowInput').value=flowText(i);
+}
+function flowWrite(t){state.answers[state.index]=t;document.getElementById('flowCount').textContent=t.length+' / 500';save()}
+function flowChoose(j){
+ const i=state.index,q=questions[i];let arr=flowChoices(i);
+ if(q.max===1)arr=[j];
+ else if(arr.includes(j))arr=arr.filter(x=>x!==j);
+ else if(j===q.exclusive||arr.includes(q.exclusive))arr=[j];
+ else if(arr.length<q.max)arr.push(j);
+ else return toast('最多选 '+q.max+' 项，请先取消一项');
+ state.answers[i]=arr.sort((a,b)=>a-b);save();
+ document.querySelectorAll('.options .option').forEach((b,k)=>b.setAttribute('aria-pressed',String(arr.includes(k))));
+ document.getElementById('flowNext').disabled=!arr.length;
+}
+function flowGoto(i){state.index=i;state.done=false;save();resume()}
+function flowNextStep(){
+ const i=state.index,q=questions[i];
+ if(q.max&&!flowChoices(i).length)return toast('请先选择一项');
+ if(!q.max)state.answers[i]=flowText(i);
+ if(i===questions.length-1)return flowFinish();
+ flowGoto(i+1);
+}
+function flowFinish(){
+ const miss=flowMissing();
+ if(miss!==-1){flowGoto(miss);return toast('还有必答题未完成')}
+ state.done=true;save();flowResults();
+}
+function flowRestart(){
+ if(!window.confirm('清除这次的全部答卷并重新开始？已收藏的专业会保留。'))return;
+ state.answers=[];flowGoto(0);
+}
+function flowPrompt(i){return i>=4&&i<16?questions[i].hint.split('。')[0]+'，你愿意试吗？':questions[i].title}
+function flowAnswer(i){
+ return questions[i].max?flowChoices(i).map(j=>flowLetter(j)+' '+questions[i].options[j]).join(' / '):flowText(i)||'（未填写）';
+}
+function flowReport(){
+ const result=assess(state.answers);
+ const code=questions.map((q,i)=>(i+1)+(q.max?flowChoices(i).map(flowLetter).join(''):JSON.stringify(flowText(i)))).join(' ');
+ const details=questions.map((q,i)=>(i+1)+'. '+flowPrompt(i)+' '+flowAnswer(i)).join('\n');
+ const recs=result.picks.map(r=>r.title+'（'+r.ids.map(x=>x+' '+programs[x-1][0]).join('、')+'）').join('\n');
+ return ['UBC 探专业 v1 · 厦门 2027 高考','答案编码',code,'','逐题回答',details,'','初步方向'+(result.uncertain?'（线索未分化，仅供对照）':''),recs,'','请结合选科、英语基础、实际任务偏好和文字回答，帮我比较优先探索的专业、可能的困难与下一步行动。请区分国内高考选科和 UBC 申请要求。'].join('\n');
+}
+function flowManual(){
+ const box=document.getElementById('flowPreview'),field=document.getElementById('sharetext');
+ if(!box||!field)return;
+ box.open=true;field.value=flowReport();field.focus();field.select();field.setSelectionRange(0,field.value.length);
+}
+async function flowCopy(){
+ const t=flowReport();
+ try{await navigator.clipboard.writeText(t);return toast('答卷已复制，请粘贴到对话中')}catch(e){}
+ flowManual();
+ try{if(document.execCommand('copy'))return toast('答卷已复制，请粘贴到对话中')}catch(e){}
+ toast('请长按答卷，全选后复制');
+}
+function flowDownload(){
+ try{
+ const a=document.createElement('a');a.download='UBC-2027-答卷.txt';
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',flowReport()],{type:'text/plain;charset=utf-8'}));
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ toast('若未下载，请展开答卷手动复制');
+ }catch(e){flowManual();toast('此浏览器无法下载，请手动复制')}
+}
+function flowResults(){
+ const {picks,tips,uncertain}=assess(state.answers);
+ showPage(`<div class="eyebrow">探索结果 · 26 题</div>
+ <h1>${uncertain?'从几种不同的体验开始':'值得试一试的 '+picks.length+' 个方向'}</h1>
+ <p class="lead">${uncertain?esc(tips[0]):'先从两个方向里各选一项小任务。做完后，哪件事让你愿意再花半小时？'}</p>
+ <p class="muted small">这是兴趣探索，不能预测录取或就业。点击专业可看课程、职业和申请路径。</p>
+ <div class="actions"><button class="primary" onclick="flowCopy()">一键复制答卷</button><button class="secondary" onclick="flowDownload()">导出 TXT</button><button class="ghost" onclick="flowReview()">检查与修改</button></div>
+ <p class="muted small">回传内容含选项、自由回答和初步方向。请先核对隐私，再粘贴给可信的人或 AI 进一步分析。网页不会自动发送。</p>
+ <details id="flowPreview"><summary>预览答卷或手动复制</summary><textarea readonly aria-label="完整答卷" id="sharetext"></textarea><button class="secondary" onclick="flowManual()">全选文字</button> <small>若复制受限，请长按文字选择复制。</small></details>
+ <div class="grid">${picks.map(r=>`<section class="card"><h2>${esc(r.title)}</h2><p>${esc(r.why)}</p><p class="notice"><strong>先了解</strong>　${esc(r.watch)}</p><p><strong>试一试</strong>　${esc(r.tryIt)}</p><div class="list" style="grid-template-columns:minmax(0,1fr)">${r.ids.map(id=>item(id)).join('')}</div></section>`).join('')}</div>
+ <section class="card line"><h2>下一步怎么选</h2>${tips.slice(uncertain?1:0).map(t=>'<p>'+esc(t)+'</p>').join('')}
+ <details><summary>这些方向是怎么选出的？</summary><p>比较 12 组任务。很想试加 5 分，愿意了解加 3 分，不太想做减 6 分，没接触过计 0 分。情境选择加 3 分，优势科目每项加 1 分（最多 2 分），成就偏好命中加 1 分。</p><p>优先展示前三组，第三组同分且达到 3 分时可多展示一组。通常同分按问卷顺序展示；若所有兴趣答案相同且情境都说不准，会从三类情境中各给一个不同的探索例子。分数不代表概率。英语、短板和升学意愿用于提醒或调整示例，文字仅供回传分析。只列部分代表专业，其他选择见清单。</p></details>
+ <div class="actions"><button class="primary" onclick="flowCopy()">一键复制答卷</button><button class="secondary" onclick="catalog()">查看专业清单</button><button class="ghost danger" onclick="flowRestart()">重新测评</button></div></section>`);
+ document.getElementById('sharetext').value=flowReport();
+}
+function flowReview(){
+ showPage(`<section class="panel"><div class="row"><h2>检查与修改</h2><button class="secondary" onclick="resume()">返回结果</button></div><p>点击任一题修改答案。其他答案会保留。</p>${questions.map((q,i)=>`<button class="ans" onclick="flowGoto(${i})">${i+1}. ${esc(flowPrompt(i))}<span>${esc(flowAnswer(i))}</span></button>`).join('')}<button class="secondary line" onclick="resume()">返回结果</button></section>`);
+}
+
+home();
+</script></body></html>
